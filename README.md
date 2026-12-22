@@ -406,7 +406,7 @@ For a seamless experience, configure an AI driver to get answers directly in the
 # OpenAI (default)
 TRACE_REPLAY_AI_DRIVER=openai
 TRACE_REPLAY_AI_KEY=sk-your-openai-key
-TRACE_REPLAY_AI_MODEL=gpt-4o
+TRACE_REPLAY_AI_MODEL=gpt-6-luna
 
 # Or Anthropic Claude
 TRACE_REPLAY_AI_DRIVER=anthropic
@@ -422,7 +422,7 @@ TRACE_REPLAY_AI_BASE_URL=http://localhost:11434/api/generate
 TRACE_REPLAY_AI_TIMEOUT=60
 ```
 
-When `TRACE_REPLAY_AI_MODEL` is empty, each driver uses its own default: `gpt-4o` (OpenAI), `claude-opus-5-5` (Anthropic), or `llama3` (Ollama). Claude 5-generation, Fable and Mythos models think by default, so the Anthropic driver allows them up to 16,000 output tokens; earlier models keep a 1,024-token cap. Set `TRACE_REPLAY_AI_MAX_TOKENS` to override either. On models that support it (such as `claude-opus-5-5`), the driver also opts into Anthropic's server-side refusal fallback.
+When `TRACE_REPLAY_AI_MODEL` is empty, each driver uses its own default: `gpt-6-luna` (OpenAI), `claude-opus-5-5` (Anthropic), or `llama3` (Ollama). Claude 5-generation, Fable and Mythos models think by default, so the Anthropic driver allows them up to 16,000 output tokens; earlier models keep a 1,024-token cap. Set `TRACE_REPLAY_AI_MAX_TOKENS` to override either. On models that support it (such as `claude-opus-5-5`), the driver also opts into Anthropic's server-side refusal fallback.
 
 With a key configured, clicking **"Ask AI"** sends the prompt to your chosen AI provider and displays the response in the dashboard. If the provider is unreachable or times out, the dashboard still shows the copyable prompt.
 

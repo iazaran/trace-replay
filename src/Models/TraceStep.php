@@ -6,10 +6,11 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use TraceReplay\Database\Factories\TraceStepFactory;
+use TraceReplay\Models\Concerns\EncodesJsonSafely;
 
 class TraceStep extends Model
 {
-    use HasFactory, HasUuids;
+    use EncodesJsonSafely, HasFactory, HasUuids;
 
     protected static function newFactory(): TraceStepFactory
     {

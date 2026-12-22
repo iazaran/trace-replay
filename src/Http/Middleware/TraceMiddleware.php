@@ -90,7 +90,8 @@ class TraceMiddleware
             $content = false;
         }
 
-        if ($content === false) {
+        // Bodies that are not UTF-8 text (images, PDFs, compressed output) cannot be stored as JSON.
+        if ($content === false || ! mb_check_encoding($content, 'UTF-8')) {
             $responsePayload['body'] = '[TraceReplay: Response body unavailable for streamed or binary response]';
             TraceReplay::captureResponseOnLastStep($responsePayload, $httpStatus);
             TraceReplay::end($status);
@@ -99,7 +100,7 @@ class TraceMiddleware
         }
 
         if (strlen($content) > $maxSize) {
-            $content = substr($content, 0, $maxSize)."\n\n[TraceReplay: Payload truncated for size]";
+            $content = mb_strcut($content, 0, $maxSize, 'UTF-8')."\n\n[TraceReplay: Payload truncated for size]";
         }
 
         $decoded = json_decode($content, true);

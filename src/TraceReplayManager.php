@@ -355,6 +355,9 @@ class TraceReplayManager
         }
 
         try {
+            // Buffered steps skip the model's casts, so apply its JSON handling here
+            $responsePayload = (new TraceStep(['response_payload' => $responsePayload]))->response_payload;
+
             // Update the last step in the buffer if batching is active
             if (! empty($this->stepBuffer)) {
                 $lastIndex = count($this->stepBuffer) - 1;

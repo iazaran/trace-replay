@@ -32,9 +32,9 @@
     },
     "require-dev": {
         "orchestra/testbench": "^8.37|^9.16|^10.9|^11.0",
-        "orchestra/pest-plugin-testbench": "^2.2|^3.0|^4.0",
-        "pestphp/pest": "^2.36|^3.0|^4.0",
-        "pestphp/pest-plugin-laravel": "^2.3|^3.0|^4.0",
+        "orchestra/pest-plugin-testbench": "^2.2|^3.0|^4.0|^5.0",
+        "pestphp/pest": "^2.36|^3.0|^4.0|^5.0",
+        "pestphp/pest-plugin-laravel": "^2.3|^3.0|^4.0|^5.0",
         "guzzlehttp/guzzle": "^7.0",
         "laravel/pint": "^1.29"
     },

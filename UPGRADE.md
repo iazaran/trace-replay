@@ -4,6 +4,31 @@ This document lists behavioral changes between TraceReplay versions that may
 require action when upgrading existing applications. Bug fixes and additive
 features are not listed here.
 
+## Upgrading to 1.3.3 from 1.3.2
+
+1.3.3 is a drop-in patch release: no migrations, no required config changes.
+PHP 8.6 (with Laravel 13) joins the tested matrix.
+
+### 1. OpenAI default model
+
+OpenAI shuts down `gpt-4o` on January 14, 2027. The OpenAI driver's default is
+now `gpt-6-luna`, the replacement OpenAI recommends. If you set
+`TRACE_REPLAY_AI_MODEL=gpt-4o`, or your published config (before 1.3.2)
+defaults to it, change it before that date. A model you configured is still
+sent as is.
+
+### 2. Data that is not valid UTF-8 no longer costs you the trace
+
+Binary bytes in an exception message, log context, header or checkpoint used to
+drop the whole step and could leave the trace `processing`. A response body
+over `max_payload_size` was lost whenever the cut fell inside a multibyte
+character.
+
+**What you will see:** those steps, statuses and responses are now recorded.
+Invalid bytes appear as the Unicode replacement character, and a binary
+response body is replaced by the note already used for streamed responses.
+Slack alerts for long non-English error messages are sent instead of failing.
+
 ## Upgrading to 1.3.2 from 1.3.x
 
 1.3.2 is a drop-in patch release: no migrations, no required config changes.
