@@ -10,7 +10,7 @@ class OpenAiDriver implements AiDriverInterface
 {
     use InteractsWithAiProvider;
 
-    public const DEFAULT_MODEL = 'gpt-4o';
+    public const DEFAULT_MODEL = 'gpt-6-luna';
 
     public function complete(string $prompt): ?string
     {

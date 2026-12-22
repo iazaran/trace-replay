@@ -388,7 +388,7 @@ Gate::define('view-trace-replay', fn ($user) =>
             <pre><code class="language-bash"># OpenAI (default)
 TRACE_REPLAY_AI_DRIVER=openai
 TRACE_REPLAY_AI_KEY=sk-your-openai-key
-TRACE_REPLAY_AI_MODEL=gpt-4o
+TRACE_REPLAY_AI_MODEL=gpt-6-luna
 
 # Or Anthropic Claude
 TRACE_REPLAY_AI_DRIVER=anthropic
@@ -399,7 +399,7 @@ TRACE_REPLAY_AI_MODEL=claude-opus-5-5
 TRACE_REPLAY_AI_DRIVER=ollama
 TRACE_REPLAY_AI_MODEL=llama3
 TRACE_REPLAY_AI_BASE_URL=http://localhost:11434/api/generate</code></pre>
-            <p>When <code>TRACE_REPLAY_AI_MODEL</code> is empty, each driver uses its own default: <code>gpt-4o</code> (OpenAI), <code>claude-opus-5-5</code> (Anthropic), or <code>llama3</code> (Ollama).</p>
+            <p>When <code>TRACE_REPLAY_AI_MODEL</code> is empty, each driver uses its own default: <code>gpt-6-luna</code> (OpenAI), <code>claude-opus-5-5</code> (Anthropic), or <code>llama3</code> (Ollama).</p>
             <p>With a key configured, clicking <strong>"Ask AI"</strong> sends the prompt to your chosen provider and displays the response directly in the dashboard. If the provider is unreachable or times out, the dashboard still shows the copyable prompt.</p>
 
             <h2 id="mcp-api">MCP / AI-Agent JSON-RPC API</h2>

@@ -63,7 +63,7 @@ class NotificationService
                         ['title' => 'Status',   'value' => 'Failed',                   'short' => true],
                         ['title' => 'Duration', 'value' => ($trace->duration_ms ?? 0).' ms', 'short' => true],
                         ['title' => 'Failed At', 'value' => $errorStep?->label ?? 'N/A', 'short' => true],
-                        ['title' => 'Error',    'value' => substr($errorText, 0, 300)],
+                        ['title' => 'Error',    'value' => mb_strcut($errorText, 0, 300, 'UTF-8')],
                         ['title' => 'Dashboard', 'value' => $dashboardUrl],
                     ],
                     'footer' => 'TraceReplay | '.config('app.name'),

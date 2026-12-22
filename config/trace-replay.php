@@ -192,7 +192,7 @@ return [
     | copyable prompt instead (no external call is made).
     |
     | When model is empty, each driver uses its own default:
-    | openai => gpt-4o, anthropic => claude-opus-5-5, ollama => llama3.
+    | openai => gpt-6-luna, anthropic => claude-opus-5-5, ollama => llama3.
     */
     'ai' => [
         'driver' => env('TRACE_REPLAY_AI_DRIVER', 'openai'), // openai, anthropic, ollama

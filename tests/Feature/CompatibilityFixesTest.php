@@ -270,6 +270,8 @@ it('AnthropicDriver gives pinned thinking models room to answer', function (stri
     });
 })->with([
     'default id pinned (README example)' => ['claude-opus-5-5', true],
+    'opus 5.6' => ['claude-opus-5-6', true],
+    'sonnet 5.6' => ['claude-sonnet-5-6', true],
     'sonnet 5.5' => ['claude-sonnet-5-5', true],
     'haiku 5.5 (no server-side fallback)' => ['claude-haiku-5-5', false],
 ]);
@@ -339,7 +341,7 @@ it('AnthropicDriver keeps only the text produced after a fallback switch', funct
 
 // ── OpenAI / Ollama drivers ─────────────────────────────────────────────────
 
-it('OpenAiDriver still defaults to gpt-4o when no model is configured', function () {
+it('OpenAiDriver uses its default model when none is configured', function () {
     config([
         'trace-replay.ai.api_key' => 'test-key',
         'trace-replay.ai.model' => null,
@@ -353,7 +355,7 @@ it('OpenAiDriver still defaults to gpt-4o when no model is configured', function
 
     expect(app(OpenAiDriver::class)->complete('debug this'))->toBe('fix');
 
-    Http::assertSent(fn (HttpRequest $request) => $request['model'] === 'gpt-4o');
+    Http::assertSent(fn (HttpRequest $request) => $request['model'] === 'gpt-6-luna');
 });
 
 it('OllamaDriver uses its default endpoint and model when none are configured', function () {
